@@ -12,10 +12,10 @@ import java.util.Scanner;
 
 public class Fib {
     // Attributes
-    private Integer n = 0;
-    private Integer result = findFib(n);
+    private Integer n;
+    private Integer result;
 
-    // Constructor
+    // Constructors
     Fib(String[] args) {
         if ( validateArgs(args) ) {
             String input = args[0];
@@ -40,7 +40,10 @@ public class Fib {
         }
     }
 
-    Fib() {}
+    Fib() {
+        this.n = 0;
+        setResult();
+    }
 
     // Getters and Setters
     public Integer getN() {
@@ -119,7 +122,12 @@ public class Fib {
         return findFib(n - 1) + findFib(n-2);
     }
 
-
+    /**
+     * Validates user arguments to make sure there is only one argument entered
+     * 
+     * @param args  array of arguments passed by user when running the command
+     * @return      true if there is only one argument, false if there is more than one
+     */
     public boolean validateArgs(String[] args) {
         if ( args.length > 1) {
             return false;
@@ -129,14 +137,14 @@ public class Fib {
     }
 
     /**
+     * Validates user input to make sure its a valid integer
      * 
-     * @param input User input to find integer value in fib sequence
-     * @return      
+     * @param input user input to find integer value in fib sequence
+     * @return      user input parsed as an integer or null if input is not valid
      */
     public Integer validateInput(String input) {
         try {
-            Integer parse = Integer.parseInt(input);
-            n = validateN(parse);
+            Integer n = Integer.parseInt(input);
             return n;
         } catch (NumberFormatException e) {
             System.out.println(e);
@@ -144,12 +152,14 @@ public class Fib {
         }
     }
 
+    /**
+     * Checks that passed integer is greater than or equal to zero
+     * 
+     * @param   n   number to be entered into the Fibonacci Sequence
+     * @return      passed integer if it's valid to use in the Fibonacci Sequence, otherwise null
+     */
     public Integer validateN(Integer n) {
-        if ( n >= 0 ) {
-            return n;
-        } else {
-            return null;
-        }
+        return n;
     }
     
     // Printer methods

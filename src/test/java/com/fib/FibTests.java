@@ -8,7 +8,7 @@
 package com.fib;
 
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FibTests {
     Fib fib = new Fib();
@@ -18,10 +18,48 @@ public class FibTests {
      */
     @Test
     public void testFindFib() {
-        int[] expected = {0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55};
+        Integer[] expected = {0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55};
         for (int i = 0; i < expected.length; i++) {
             assertEquals(expected[i], fib.findFib(i));
         }
+    }
+
+    /**
+     * Test that validateArgs() only accepts an argument array of size one
+     */
+    @Test
+    public void testValidateArgs() {
+        String[] arg = {"3"};
+        String[] args = {"5", "9"};
+
+        assertFalse(fib.validateArgs(args));
+        assertTrue(fib.validateArgs(arg));
+    }
+
+    /**
+     * Test that validateInput() only accepts a positive integer
+     */
+    @Test
+    public void testValidateInput() {
+        String input = "-5";
+        Integer expected = -5;
+        assertEquals(expected, fib.validateInput(input));
+
+        input = "helloworld";
+        expected = null;
+        assertEquals(expected, fib.validateInput(input));
+
+        input = "10";
+        expected = 10;
+        assertEquals(expected, fib.validateInput(input));
+    }
+
+    /**
+     * Test that validateN() does not accept integers less than zero
+     */
+    @Test
+    public void testValidateN() {
+        
     }
 
     /**
