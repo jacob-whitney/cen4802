@@ -122,6 +122,8 @@ public class Fib {
         return findFib(n - 1) + findFib(n-2);
     }
 
+    // Validation methods
+    
     /**
      * Validates user arguments to make sure there is only one argument entered
      * 
@@ -144,7 +146,8 @@ public class Fib {
      */
     public Integer validateInput(String input) {
         try {
-            Integer n = Integer.parseInt(input);
+            Integer parse = Integer.parseInt(input);
+            n = validateN(parse);
             return n;
         } catch (NumberFormatException e) {
             System.out.println(e);
@@ -159,7 +162,11 @@ public class Fib {
      * @return      passed integer if it's valid to use in the Fibonacci Sequence, otherwise null
      */
     public Integer validateN(Integer n) {
-        return n;
+        if ( n >= 0 ) {
+            return n;
+        } else {
+            return null;
+        }
     }
     
     // Printer methods

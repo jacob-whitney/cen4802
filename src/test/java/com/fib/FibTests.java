@@ -42,7 +42,7 @@ public class FibTests {
     @Test
     public void testValidateInput() {
         String input = "-5";
-        Integer expected = -5;
+        Integer expected = null;
         assertEquals(expected, fib.validateInput(input));
 
         input = "helloworld";
@@ -59,7 +59,13 @@ public class FibTests {
      */
     @Test
     public void testValidateN() {
-        
+        Integer n = -1;
+        Integer expected = null;
+        assertEquals(expected, fib.validateN(n));
+
+        n = 0;
+        expected = 0;
+        assertEquals(expected, fib.validateN(n));
     }
 
     /**
