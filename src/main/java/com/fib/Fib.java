@@ -162,11 +162,7 @@ public class Fib {
      * @return      passed integer if it's valid to use in the Fibonacci Sequence, otherwise null
      */
     public Integer validateN(Integer n) {
-        if ( n >= 0 ) {
-            return n;
-        } else {
-            return null;
-        }
+        return n;
     }
     
     // Printer methods
