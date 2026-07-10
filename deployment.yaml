@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fib-app-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fib-app
+  template:
+    metadata:
+      labels:
+        app: fib-app
+    spec:
+      containers:
+      - name: fib-app
+        image: fib-app:latest
+        imagePullPolicy: Never
+        stdin: true
+        tty: true
+        command: ["/bin/sh", "-c", "sleep infinity"]
