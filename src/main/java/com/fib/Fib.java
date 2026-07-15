@@ -8,35 +8,51 @@
  */
 package com.fib;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import java.util.Scanner;
 
 public class Fib {
     // Attributes
     private Integer n;
     private Integer result;
+    private static final Logger logger = LogManager.getLogger("fib");
 
     // Constructors
     Fib(String[] args) {
+        logger.info("Validating arguments");
         if ( validateArgs(args) ) {
             String input = args[0];
             this.n = validateInput(input);
             if ( this.n == null ) {
-                System.out.println("[ERROR] Argument entered not a valid integer");
-                System.out.println("Please try again.");
+                logger.error("Argument entered not a valid integer. Please try again");
+                // tbd
+                //System.out.println("[ERROR] Argument entered not a valid integer");
+                //System.out.println("Please try again.");
             }
 
             // Begin Fibonacci Sequence
+            logger.info("Arguments are valid input");
             setResult();
             System.out.printf(getFibResults());
         } else {
-            System.out.println("[ERROR] Invalid argument(s)");
+            String errorMsg = """
+                    Invalid argument(s)\n\n
+                    Get an integer's value in the Fibonacci Sequence"
+                    "by passing it as a single argument when running"
+                    "the program.\n\n
+                    Or run the program without any arguments to run it interactively.
+                    """;
+            logger.error(errorMsg);
+            // tbd
+            /*System.out.println("[ERROR] Invalid argument(s)");
             System.out.println();
             System.out.println("Get an integer's value in the Fibonacci Sequence");
             System.out.println("by passing it as a single argument when running");
             System.out.println("the program.");
             System.out.println();
             System.out.println("Or run the program without any arguments to run");
-            System.out.println("it interactively.");
+            System.out.println("it interactively.");*/
         }
     }
 
@@ -73,6 +89,7 @@ public class Fib {
      * Fibonacci Sequence.
      */
     public void startFibSequence() {
+        logger.info("Starting Fib program interactively");
         try (Scanner scanner = new Scanner(System.in)) {
             System.out.printf(getMainMenu());
             
@@ -87,8 +104,10 @@ public class Fib {
                 // Validate user input
                 this.n = validateInput(input);
                 if ( this.n == null ) {
-                    System.out.println("[ERROR] Not a valid integer");
-                    System.out.println("Please try again");
+                    logger.error("Input is not a valid integer. Please try again");
+                    // tbd
+                    /*System.out.println("[ERROR] Not a valid integer");
+                    System.out.println("Please try again");*/
                     System.out.printf("> ");
                     continue;
                 }
@@ -105,7 +124,7 @@ public class Fib {
      * Runs system exit to end the program.
      */
     public void quit() {
-        System.out.println("Exiting, goodbye...");
+        logger.info("Exiting, goodbye...");
         System.exit(0);
     }
 
@@ -150,7 +169,7 @@ public class Fib {
             n = validateN(parse);
             return n;
         } catch (NumberFormatException e) {
-            System.out.println(e);
+            logger.error(e.getMessage());
             return null;
         }
     }
@@ -165,6 +184,7 @@ public class Fib {
         if ( n >= 0 ) {
             return n;
         } else {
+            logger.warn("Input is not greater than or equal to zero");
             return null;
         }
     }
@@ -191,6 +211,7 @@ public class Fib {
      * @return      results as a human readable string.
      */
     public String getFibResults() {
+        logger.info("(Success!) Fib result found");
         return "Result: The " + n + " place in the sequence is " + 
                result + "\n";
     }
