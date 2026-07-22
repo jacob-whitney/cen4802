@@ -14,7 +14,19 @@ RUN mvn clean package -B
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
+# Create a non-root user and the log directory it can write to
+RUN addgroup -S app && adduser -S app -G app \
+    && mkdir -p /app/log \
+    && chown -R app:app /app
+
 # Copy only the built jar from the build stage
 COPY --from=build /app/target/FibonacciSequence-1.8.0.jar app.jar
+COPY --from=build /app/target/lib ./lib
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Make the log directory a volume so logs persist / can be inspected outside the container
+VOLUME ["/app/log"]
+
+
+USER app
+
+ENTRYPOINT ["java", "-cp", "app.jar:lib/*", "com.fib.Main"]
