@@ -10,6 +10,8 @@ package com.fib;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import java.util.HashMap;
 import java.util.Scanner;
 
 public class Fib {
@@ -105,9 +107,6 @@ public class Fib {
                 this.n = validateInput(input);
                 if ( this.n == null ) {
                     logger.error("Input is not a valid integer. Please try again");
-                    // tbd
-                    /*System.out.println("[ERROR] Not a valid integer");
-                    System.out.println("Please try again");*/
                     System.out.printf("> ");
                     continue;
                 }
@@ -137,8 +136,61 @@ public class Fib {
     public Integer findFib(Integer n) {
         if ( n <= 1 ) {
             return n;
+        } else if (n > 1 && n <= 10) {
+            return findFib(n - 1) + findFib(n-2);
+        } else {
+            return mapFib(n);
         }
-        return findFib(n - 1) + findFib(n-2);
+        
+    }
+
+    public Integer mapFib(Integer n) {
+        HashMap<Integer, Integer> fibMap = new HashMap<>();
+
+        fibMap.put(0, 0);
+        fibMap.put(1, 1);
+        fibMap.put(2, 1);
+        fibMap.put(3, 2);
+        fibMap.put(4, 3);
+        fibMap.put(5, 5);
+        fibMap.put(6, 8);
+        fibMap.put(7, 1);
+        fibMap.put(8, 21);
+        fibMap.put(9, 34);
+        fibMap.put(10, 55);
+        fibMap.put(11, 89);
+        fibMap.put(12, 144);
+        fibMap.put(13, 233);
+        fibMap.put(14, 377);
+        fibMap.put(15, 610);
+        fibMap.put(16, 987);
+        fibMap.put(17, 1597);
+        fibMap.put(18, 2584);
+        fibMap.put(19, 4181);
+        fibMap.put(20, 6765);
+        fibMap.put(21, 10946);
+        fibMap.put(22, 17711);
+        fibMap.put(23, 28657);
+        fibMap.put(24, 46368);
+        fibMap.put(25, 75025);
+        fibMap.put(26, 121393);
+        fibMap.put(27, 196418);
+        fibMap.put(28, 317811);
+        fibMap.put(29, 514229);
+        fibMap.put(30, 832040);
+        fibMap.put(31, 1346269);
+        fibMap.put(32, 2178309);
+        fibMap.put(33, 3524578);
+        fibMap.put(34, 5702887);
+        fibMap.put(35, 9227465);
+        fibMap.put(36, 14930352);
+        fibMap.put(37, 24157817);
+        fibMap.put(38, 39088169);
+        fibMap.put(39, 63245986);
+        fibMap.put(40, 102334155);
+        
+        
+        return fibMap.get(n);
     }
 
     // Validation methods
@@ -181,10 +233,10 @@ public class Fib {
      * @return      passed integer if it's valid to use in the Fibonacci Sequence, otherwise null
      */
     public Integer validateN(Integer n) {
-        if ( n >= 0 ) {
+        if ( n >= 0 && n <= 40) {
             return n;
         } else {
-            logger.warn("Input is not greater than or equal to zero");
+            logger.warn("Input is not within the valid range (0-40)");
             return null;
         }
     }

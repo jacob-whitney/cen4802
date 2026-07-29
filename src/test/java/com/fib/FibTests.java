@@ -10,6 +10,8 @@ package com.fib;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.HashMap;
+
 public class FibTests {
     Fib fib = new Fib();
 
@@ -18,9 +20,43 @@ public class FibTests {
      */
     @Test
     public void testFindFib() {
-        Integer[] expected = {0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55};
-        for (int i = 0; i < expected.length; i++) {
-            assertEquals(expected[i], fib.findFib(i));
+        HashMap<Integer, Integer> expected = new HashMap<>();
+        expected.put(0, 0);
+        expected.put(1, 1);
+        expected.put(2, 1);
+        expected.put(3, 2);
+        expected.put(4, 3);
+        expected.put(5, 5);
+        expected.put(6, 8);
+        expected.put(7, 13);
+        expected.put(8, 21);
+        expected.put(9, 34);
+        expected.put(10, 55);
+        expected.put(11, 89);
+        expected.put(40, 102334155);
+
+        for (Integer key : expected.keySet()) {
+            assertEquals(expected.get(key), fib.findFib(key));
+        }
+    }
+
+    /**
+     * Test that mapFib() correctly maps an integer to its Fibonacci value.
+     */ 
+    @Test
+    public void testMapFib() {
+        HashMap<Integer, Integer> expected = new HashMap<>();
+        expected.put(10, 55);
+        expected.put(15, 610);
+        expected.put(21, 10946);
+        expected.put(25, 75025);
+        expected.put(28, 317811);
+        expected.put(33, 3524578);
+        expected.put(34, 5702887);
+        expected.put(39, 63245986);
+        expected.put(40, 102334155);
+        for (Integer key : expected.keySet()) {
+            assertEquals(expected.get(key), fib.mapFib(key));
         }
     }
 
@@ -65,6 +101,10 @@ public class FibTests {
 
         n = 0;
         expected = 0;
+        assertEquals(expected, fib.validateN(n));
+
+        n = 41; 
+        expected = null;
         assertEquals(expected, fib.validateN(n));
     }
 
