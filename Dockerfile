@@ -20,13 +20,20 @@ RUN addgroup -S app && adduser -S app -G app \
     && chown -R app:app /app
 
 # Copy only the built jar from the build stage
-COPY --from=build /app/target/FibonacciSequence-1.8.0.jar app.jar
+COPY --from=build /app/target/fib-app-1.8.0.jar app.jar
 COPY --from=build /app/target/lib ./lib
+
+# Copy the JProfiler install (build context must contain this dir — see note below)
+COPY jprofiler16 jprofiler16
 
 # Make the log directory a volume so logs persist / can be inspected outside the container
 VOLUME ["/app/log"]
 
+# JProfiler's default remote profiling port
+EXPOSE 8849
 
 USER app
 
-ENTRYPOINT ["java", "-cp", "app.jar:lib/*", "com.fib.Main"]
+ENTRYPOINT ["java", \
+  "-agentpath:jprofiler16/bin/linux_musl-x64/libjprofilerti.so=port=8849,nowait,address=0.0.0.0", \
+  "-cp", "app.jar:lib/*", "com.fib.Main"]
