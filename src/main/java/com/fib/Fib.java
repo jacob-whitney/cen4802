@@ -17,7 +17,7 @@ import java.util.Scanner;
 public class Fib {
     // Attributes
     private Integer n;
-    private Integer result;
+    private Long result;
     private static final Logger logger = LogManager.getLogger("fib");
 
     // Constructors
@@ -72,7 +72,7 @@ public class Fib {
         this.n = n;
     }
 
-    public Integer getResult() {
+    public Long getResult() {
         return result;
     }
 
@@ -80,7 +80,7 @@ public class Fib {
         this.result = findFib(n);
     }
 
-    public void setResult(Integer result) {
+    public void setResult(Long result) {
             this.result = result;
     }
 
@@ -133,9 +133,9 @@ public class Fib {
      * @param   n   an integer representing a term within the Fibonacci Sequence.
      * @return      n if less than or equal to 1, otherwise add F(n-1) + F(n-2).
      */
-    public Integer findFib(Integer n) {
+    public Long findFib(Integer n) {
         if ( n <= 1 ) {
-            return n;
+            return (long)n;
         } else if (n > 1 && n <= 10) {
             return findFib(n - 1) + findFib(n-2);
         } else {
@@ -144,51 +144,91 @@ public class Fib {
         
     }
 
-    public Integer mapFib(Integer n) {
-        HashMap<Integer, Integer> fibMap = new HashMap<>();
+    public Long mapFib(Integer n) {
+        HashMap<Integer, Long> fibMap = new HashMap<>();
 
-        fibMap.put(0, 0);
-        fibMap.put(1, 1);
-        fibMap.put(2, 1);
-        fibMap.put(3, 2);
-        fibMap.put(4, 3);
-        fibMap.put(5, 5);
-        fibMap.put(6, 8);
-        fibMap.put(7, 1);
-        fibMap.put(8, 21);
-        fibMap.put(9, 34);
-        fibMap.put(10, 55);
-        fibMap.put(11, 89);
-        fibMap.put(12, 144);
-        fibMap.put(13, 233);
-        fibMap.put(14, 377);
-        fibMap.put(15, 610);
-        fibMap.put(16, 987);
-        fibMap.put(17, 1597);
-        fibMap.put(18, 2584);
-        fibMap.put(19, 4181);
-        fibMap.put(20, 6765);
-        fibMap.put(21, 10946);
-        fibMap.put(22, 17711);
-        fibMap.put(23, 28657);
-        fibMap.put(24, 46368);
-        fibMap.put(25, 75025);
-        fibMap.put(26, 121393);
-        fibMap.put(27, 196418);
-        fibMap.put(28, 317811);
-        fibMap.put(29, 514229);
-        fibMap.put(30, 832040);
-        fibMap.put(31, 1346269);
-        fibMap.put(32, 2178309);
-        fibMap.put(33, 3524578);
-        fibMap.put(34, 5702887);
-        fibMap.put(35, 9227465);
-        fibMap.put(36, 14930352);
-        fibMap.put(37, 24157817);
-        fibMap.put(38, 39088169);
-        fibMap.put(39, 63245986);
-        fibMap.put(40, 102334155);
-        
+        fibMap.put(11, 89L);
+        fibMap.put(12, 144L);
+        fibMap.put(13, 233L);
+        fibMap.put(14, 377L);
+        fibMap.put(15, 610L);
+        fibMap.put(16, 987L);
+        fibMap.put(17, 1597L);
+        fibMap.put(18, 2584L);
+        fibMap.put(19, 4181L);
+        fibMap.put(20, 6765L);
+        fibMap.put(21, 10946L);
+        fibMap.put(22, 17711L);
+        fibMap.put(23, 28657L);
+        fibMap.put(24, 46368L);
+        fibMap.put(25, 75025L);
+        fibMap.put(26, 121393L);
+        fibMap.put(27, 196418L);
+        fibMap.put(28, 317811L);
+        fibMap.put(29, 514229L);
+        fibMap.put(30, 832040L);
+        fibMap.put(31, 1346269L);
+        fibMap.put(32, 2178309L);
+        fibMap.put(33, 3524578L);
+        fibMap.put(34, 5702887L);
+        fibMap.put(35, 9227465L);
+        fibMap.put(36, 14930352L);
+        fibMap.put(37, 24157817L);
+        fibMap.put(38, 39088169L);
+        fibMap.put(39, 63245986L);
+        fibMap.put(40, 102334155L);
+        fibMap.put(41, 165580141L);
+        fibMap.put(42, 267914296L);
+        fibMap.put(43, 433494437L);
+        fibMap.put(44, 701408733L);
+        fibMap.put(45, 1134903170L);
+        fibMap.put(46, 1836311903L);
+        fibMap.put(47, 2971215073L);
+        fibMap.put(48, 4807526976L);
+        fibMap.put(49, 7778742049L);
+        fibMap.put(50, 12586269025L);
+        fibMap.put(51, 20365011074L);
+        fibMap.put(52, 32951280099L);
+        fibMap.put(53, 53316291173L);
+        fibMap.put(54, 86267571272L);
+        fibMap.put(55, 139583862445L);
+        fibMap.put(56, 225851433717L);
+        fibMap.put(57, 365435296162L);
+        fibMap.put(58, 591286729879L);
+        fibMap.put(59, 956722026041L);
+        fibMap.put(60, 1548008755920L);
+        fibMap.put(61, 2504730781961L);
+        fibMap.put(62, 4052739537881L);
+        fibMap.put(63, 6557470319842L);
+        fibMap.put(64, 10610209857723L);
+        fibMap.put(65, 17167680177565L);
+        fibMap.put(66, 27777890035288L);
+        fibMap.put(67, 44945570212853L);
+        fibMap.put(68, 72723460248141L);
+        fibMap.put(69, 117669030460994L);
+        fibMap.put(70, 190392490709135L);
+        fibMap.put(71, 308061521170129L);
+        fibMap.put(72, 498454011879264L);
+        fibMap.put(73, 806515533049393L);
+        fibMap.put(74, 1304969544928657L);
+        fibMap.put(75, 2111485077978050L);
+        fibMap.put(76, 3416454622906707L);
+        fibMap.put(77, 5527939700884757L);
+        fibMap.put(78, 8944394323791464L);
+        fibMap.put(79, 14472334024676221L);
+        fibMap.put(80, 23416728348467685L);
+        fibMap.put(81, 37889062373143906L);
+        fibMap.put(82, 61305790721611591L);
+        fibMap.put(83, 99194853094755497L);
+        fibMap.put(84, 160500643816367088L);
+        fibMap.put(85, 259695496911122585L);
+        fibMap.put(86, 420196140727489673L);
+        fibMap.put(87, 679891637638612258L);
+        fibMap.put(88, 1100087778366101931L);
+        fibMap.put(89, 1779979416004714189L);
+        fibMap.put(90, 2880067194370816120L);
+        fibMap.put(91, 4660046610375530309L);
+        fibMap.put(92, 7540113804746346429L);
         
         return fibMap.get(n);
     }
@@ -233,10 +273,10 @@ public class Fib {
      * @return      passed integer if it's valid to use in the Fibonacci Sequence, otherwise null
      */
     public Integer validateN(Integer n) {
-        if ( n >= 0 && n <= 40) {
+        if ( n >= 0 && n <= 92) {
             return n;
         } else {
-            logger.warn("Input is not within the valid range (0-40)");
+            logger.warn("Input is not within the valid range (0-92)");
             return null;
         }
     }

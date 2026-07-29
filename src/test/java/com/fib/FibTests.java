@@ -20,20 +20,20 @@ public class FibTests {
      */
     @Test
     public void testFindFib() {
-        HashMap<Integer, Integer> expected = new HashMap<>();
-        expected.put(0, 0);
-        expected.put(1, 1);
-        expected.put(2, 1);
-        expected.put(3, 2);
-        expected.put(4, 3);
-        expected.put(5, 5);
-        expected.put(6, 8);
-        expected.put(7, 13);
-        expected.put(8, 21);
-        expected.put(9, 34);
-        expected.put(10, 55);
-        expected.put(11, 89);
-        expected.put(40, 102334155);
+        HashMap<Integer, Long> expected = new HashMap<>();
+        expected.put(0, 0L);
+        expected.put(1, 1L);
+        expected.put(2, 1L);
+        expected.put(3, 2L);
+        expected.put(4, 3L);
+        expected.put(5, 5L);
+        expected.put(6, 8L);
+        expected.put(7, 13L);
+        expected.put(8, 21L);
+        expected.put(9, 34L);
+        expected.put(10, 55L);
+        expected.put(11, 89L);
+        expected.put(40, 102334155L);
 
         for (Integer key : expected.keySet()) {
             assertEquals(expected.get(key), fib.findFib(key));
@@ -45,16 +45,15 @@ public class FibTests {
      */ 
     @Test
     public void testMapFib() {
-        HashMap<Integer, Integer> expected = new HashMap<>();
-        expected.put(10, 55);
-        expected.put(15, 610);
-        expected.put(21, 10946);
-        expected.put(25, 75025);
-        expected.put(28, 317811);
-        expected.put(33, 3524578);
-        expected.put(34, 5702887);
-        expected.put(39, 63245986);
-        expected.put(40, 102334155);
+        HashMap<Integer, Long> expected = new HashMap<>();
+        expected.put(15, 610L);
+        expected.put(21, 10946L);
+        expected.put(25, 75025L);
+        expected.put(28, 317811L);
+        expected.put(33, 3524578L);
+        expected.put(34, 5702887L);
+        expected.put(39, 63245986L);
+        expected.put(40, 102334155L);
         for (Integer key : expected.keySet()) {
             assertEquals(expected.get(key), fib.mapFib(key));
         }
@@ -103,7 +102,7 @@ public class FibTests {
         expected = 0;
         assertEquals(expected, fib.validateN(n));
 
-        n = 41; 
+        n = 93; 
         expected = null;
         assertEquals(expected, fib.validateN(n));
     }
