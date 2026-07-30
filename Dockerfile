@@ -20,7 +20,7 @@ RUN addgroup -S app && adduser -S app -G app \
     && chown -R app:app /app
 
 # Copy only the built jar from the build stage
-COPY --from=build /app/target/fib-app-1.8.0.jar app.jar
+COPY --from=build /app/target/fib-app-1.9.0.jar app.jar
 COPY --from=build /app/target/lib ./lib
 
 # Copy the JProfiler install (build context must contain this dir — see note below)
